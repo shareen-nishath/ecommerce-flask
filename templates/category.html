@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+  <h3 class="mb-4 fw-semibold text-center text-md-start">{{ category.name }}</h3>
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-sm-6 col-md-4 d-flex">
+      <a href="{{ url_for('product_detail', slug=product.slug) }}" class="text-decoration-none text-dark w-100">
+        <div class="card product-card shadow-sm h-100 d-flex flex-column">
+          <img src="{{ url_for('static', filename=product.image) }}" class="card-img-top" alt="{{ product.name }}" style="object-fit: contain; height: 200px;">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text small">{{ product.description }}</p>
+            </div>
+            <p class="fw-bold text-success mt-auto">₹{{ product.price }}</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+<style>
+  @media (max-width: 576px) {
+    h3 {
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .product-card img {
+      max-height: 180px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+    }
+
+    .fw-bold.text-success {
+      font-size: 1rem;
+    }
+
+    .card-body {
+      padding: 10px;
+    }
+  }
+
+  .product-card {
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .card-img-top {
+    width: 100%;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='product.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+<div class="container my-5">
+  <div class="row align-items-start">
+    <!-- Product Image -->
+    <div class="col-md-6 mb-4">
+      <img src="{{ url_for('static', filename=product.image) }}" class="card-img-top" alt="{{ product.name }}">
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-md-6 mb-4">
+      <h2 class="fw-bold mb-3">{{ product.name }}</h2>
+      <p class="price mb-4">₹{{ product.price }}</p>
+
+      <!-- Action Buttons -->
+      <div class="d-flex gap-3 mb-4">
+        <button class="btn btn-custom-cart" id="add-to-cart" data-product-id="{{ product.id }}">Add to Cart</button>
+        <form action="{{ url_for('checkout') }}" method="POST">
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button class="btn btn-custom-buy" onclick="buyNow('{{ product.id }}')">Buy Now</button>
+        </form>
+
+        <!-- Wishlist Heart Button -->
+        <button class="btn btn-fav" onclick="toggleWishlist(this)" data-product-id="{{ product.id }}">
+          <i class="far fa-heart"></i> <!-- Outline heart initially -->
+        </button>
+      </div>
+
+      <!-- Popup -->
+      <div id="cartPopup" class="cart-popup d-none">
+        <div class="popup-inner">Item added to cart!</div>
+      </div>
+
+      <!-- Overview -->
+      <div class="mt-4">
+        <h5 class="fw-semibold">Overview</h5>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <!-- Specifications -->
+      <div class="mt-4">
+        <h5 class="fw-semibold">Specifications</h5>
+        <div class="specifications">
+          {{ product.specifications_as_list() | safe }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Suggested Products -->
+  <div class="mt-5">
+    <h5 class="fw-bold text-dark mb-4">🔥 You may also like</h5>
+    <div class="row">
+      {% for item in suggested_products %}
+      <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <a href="{{ url_for('product_detail', slug=item.slug) }}" class="text-decoration-none text-dark">
+            <img src="{{ url_for('static', filename=item.image) }}" class="card-img" alt="{{ item.name }}">
+            <div class="card-body">
+              <h6 class="card-title">{{ item.name }}</h6>
+              <p class="card-text text-success fw-semibold">₹{{ item.price }}</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // ✅ Global popup function
+  function showPopup() {
+    const popup = document.getElementById("cartPopup");
+    if (!popup) return;
+
+    popup.classList.remove("d-none");
+    popup.classList.add("d-block");
+
+    setTimeout(() => {
+      popup.classList.remove("d-block");
+      popup.classList.add("d-none");
+    }, 2000);
+  }
+
+  // ✅ Global cart count update function
+  function updateCartCount() {
+    fetch("/cart-count")
+      .then(res => res.json())
+      .then(data => {
+        const cartCount = document.getElementById("cart-count");
+        if (cartCount) cartCount.innerText = data.count;
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const addToCartBtn = document.getElementById("add-to-cart");
+
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const productId = this.dataset.productId;
+
+        fetch(`/add-to-cart/${productId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Requested-With": "XMLHttpRequest"
+          }
+        })
+          .then(response => {
+            if (!response.ok) throw new Error("Failed to add product.");
+            return response.json();
+          })
+          .then(data => {
+            console.log(data.message);
+            showPopup();
+            updateCartCount();
+          })
+          .catch(error => {
+            console.error("Error:", error);
+            alert("Something went wrong!");
+          });
+      });
+    }
+  });
+
+  function toggleWishlist(btn) {
+  const icon = btn.querySelector('i');
+  btn.classList.toggle('fav-active');
+
+  // Toggle heart icon (outline <-> filled)
+  if (icon.classList.contains('far')) {
+    icon.classList.remove('far');
+    icon.classList.add('fas');
+  } else {
+    icon.classList.remove('fas');
+    icon.classList.add('far');
+  }
+
+  // Send request to Flask to toggle wishlist status
+  const productId = btn.dataset.productId;
+  fetch(`/toggle-wishlist/${productId}`, { method: 'POST' });
+}
+
+  function buyNow(productId) {
+    fetch('/buy-now/' + productId, {
+      method: 'POST'
+    }).then(response => {
+      if (response.ok) {
+        window.location.href = '/checkout';
+      }
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,211 @@
+body {
+  background: linear-gradient(135deg, #f9f4fb, #c49bca);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Product Image */
+.product-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-image:hover {
+  transform: scale(1.03);
+}
+
+/* Price Styling */
+.price {
+  font-size: 1.8rem;
+  color: #007b83;
+}
+
+/* Custom Buttons */
+.btn-custom-cart,
+.btn-custom-buy {
+  border-radius: 50px;
+  padding: 10px 25px;
+  color: white;
+  border: none;
+  box-shadow: 5px 5px 15px #dcdcdc, -5px -5px 15px #ffffff;
+  transition: 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.btn-custom-cart {
+  background-color: #a267ac;
+}
+
+.btn-custom-buy {
+  background-color: #925c8c;
+}
+
+.btn-custom-cart:hover,
+.btn-custom-buy:hover {
+  background-color: #450062;
+  color: #ccc;
+  transform: scale(1.05);
+}
+
+/* Favorite Heart Button */
+.btn-fav {
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  color: #c40c0c;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-fav:hover {
+  transform: scale(1.2);
+}
+
+.btn-fav.fav-active {
+  color: #dc213d;
+}
+
+.btn-fav.fav-active i {
+  animation: heartPop 0.3s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+
+/* Add to Cart Popup */
+.cart-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 9999;
+}
+
+.cart-popup.show {
+  opacity: 1;
+}
+
+.popup-inner {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* Bullet List Styling */
+ul {
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
+
+li::marker {
+  color: #925c8c;
+}
+
+/* Card View for Grid Pages */
+.card-img-top {
+  height: 450px;
+  object-fit: cover;
+}
+.card-img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease-in-out;
+}
+.specifications ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.specifications li {
+  margin-bottom: 5px;
+}
+/* === Mobile Responsive Adjustments === */
+@media (max-width: 768px) {
+  /* Stack image and details vertically */
+  .row.align-items-start {
+    flex-direction: column;
+  }
+
+  /* Reduce image height and spacing */
+  .card-img-top {
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+  }
+
+  /* Suggested product grid: 2 per row on small screens */
+  .col-md-3.col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Button wrap for mobile */
+  .d-flex.gap-3.mb-4 {
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+
+  /* Heart button alignment */
+  .btn-fav {
+    align-self: flex-start;
+  }
+
+  /* Adjust price and headings for smaller screens */
+  h2.fw-bold {
+    font-size: 1.4rem;
+  }
+
+  .price {
+    font-size: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 0.9rem;
+  }
+
+  /* Popup positioning tweak */
+  .cart-popup {
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+}

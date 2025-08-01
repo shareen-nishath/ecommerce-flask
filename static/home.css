@@ -1,0 +1,693 @@
+/* ====== Global Styles ====== */
+body {
+  background: linear-gradient(135deg, #f9f4fb, #fef6ff);
+  font-family: 'Segoe UI', sans-serif;
+}
+@media (max-width: 576px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+
+/* ====== Header Styles ====== */
+.main-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 8px 0;
+}
+@media (max-width: 576px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo, .search-bar, .header-actions {
+    width: 100%;
+    text-align: center;
+  }
+  .header-actions {
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 10px;
+  }
+}
+
+
+/* ====== Logo ====== */
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* ====== Search Bar ====== */
+.search-bar {
+  position: relative;
+  flex-grow: 1;
+  max-width: 600px;
+  margin: 0 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 40px 8px 40px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color:#6f42c1;
+}
+
+.clear-icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: #e74c3c;
+  cursor: pointer;
+}
+
+/* ====== Header Actions ====== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-actions span {
+  font-size: 14px;
+  color: #555;
+}
+
+.btn-login {
+  background-color: #6f42c1;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.btn-login:hover {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+
+/* ====== Icons ====== */
+.wishlist-icon,
+.cart-icon {
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.wishlist-icon {
+  color: #ff4d6d;
+}
+
+.wishlist-icon:hover,
+.cart-icon:hover {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+
+.cart-link {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-icon {
+  font-size: 20px;
+  color: #6f42c1; /* Violet */
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: #dcccef; /* Your violet shade */
+  color: rgb(47, 3, 71);
+  font-size: 5px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 50%;
+  min-width: 16px;
+  height: 15px;
+  line-height: 12px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ====== My Orders Button ====== */
+.btn-my-orders {
+  background-color: #6f42c1;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn-my-orders:hover {
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+}
+@media (max-width: 576px) {
+  .btn-login, .btn-my-orders {
+    padding: 8px 20px;
+    font-size: 16px;
+  }
+  .wishlist-icon, .cart-icon {
+    font-size: 1.5rem;
+  }
+}
+
+/* ====== Responsive Fix ====== */
+@media (max-width: 768px) {
+  .search-bar {
+    max-width: 100%;
+    margin: 10px 0;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+}
+
+
+
+/* ====== Carousel ====== */
+.carousel-item img {
+  height: 500px;
+  object-fit: cover;
+  width: 100%;
+}
+@media (max-width: 576px) {
+  .carousel-item img {
+    height: 250px; /* shorter for phones */
+  }
+}
+
+.carousel-img {
+  height: 50vh; /* or adjust as needed */
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .carousel-img {
+    height: 30vh;
+  }
+}
+
+
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  padding: 15px;
+  background-size: 50% 50%;
+  transition: 0.3s ease;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  background-color: #6f42c1;
+  transform: scale(1.1);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+/* ====== Modal Images ====== */
+.modal-body img {
+  max-height: 400px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* === 🛒 Scrollable Top Categories === */
+.category-section {
+  background-color: #fff7fc;
+  padding-block: 2rem;
+}
+
+.category-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem 1rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .category-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+  }
+
+  .category-card {
+    flex: 0 0 auto;
+    min-width: 180px;
+    scroll-snap-align: start;
+  }
+}
+
+
+.category-card {
+  background: #ffffff;
+  padding: 20px 12px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-card img {
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.category-card p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+}
+.category-card a {
+  text-decoration: none; /* Removes the blue underline */
+  color: inherit;         /* Makes link text inherit the surrounding text color */
+}
+
+
+.category-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.category-scroll::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+.category-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* === 🎯 Top Picks Scroll Style === */
+.top-picks-section {
+  background-color: #fefaff;
+  padding-block: 2rem;
+}
+
+.top-picks-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.top-pick-card-link {
+  flex: 0 0 auto;
+  width: 260px;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@media (max-width: 576px) {
+  .top-pick-card-link, .offer-card-link {
+    flex: 0 0 200px;  /* narrower card width for phones */
+    width: 200px;
+  }
+}
+
+
+.top-pick-card {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 360px;
+  background-color: #fff;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 576px) {
+  .top-pick-card {
+    height: auto;
+  }
+  .offer-card {
+    height: auto;
+  }
+  .card-img-top {
+    height: 150px; /* adjust image size */
+  }
+}
+
+
+.top-pick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.top-pick-card img {
+  height: 220px;
+  object-fit: contain;
+  padding: 10px;
+  background-color: #f9f6ff;
+  border-bottom: 1px solid #eee;
+}
+
+.top-pick-card .card-body {
+  padding: 12px;
+  text-align: center;
+}
+
+.top-picks-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.top-picks-scroll::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+
+
+/* === 🎁 Best Offers Scroll Style === */
+.best-offers-section {
+  background-color: #fcfaff;
+  padding-block: 2rem;
+}
+
+.offer-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 1rem;
+}
+
+.offer-card-link {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 300px;
+  background-color: #fff;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.offer-card img {
+  height: 220px;
+  object-fit: contain;
+  padding: 10px;
+  background-color: #f9f6ff;
+  border-bottom: 1px solid #eee;
+}
+
+.offer-card .card-body {
+  padding: 12px;
+  text-align: center;
+}
+
+.offer-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.offer-scroll::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.floating-icons {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.floating-icons a {
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.floating-icons a:hover {
+  transform: scale(1.1);
+}
+
+
+/* ====== Carousel Styles ====== */
+.carousel-img {
+  height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.carousel-inner {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: white;
+  background-size: 60% 60%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  transform: scale(1.1);
+}
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.login-box {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 400px;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.3);
+  }
+}
+.small{
+  padding-top: 20px;
+}
+
+/* 🔧 Make product images same size */
+.card-img-top {
+  height: 200px;
+  object-fit: contain;  /* Or use 'cover' if you want images to fill the space */
+  background-color: #f9f9f9;
+  padding: 10px;
+}
+
+/* 🟰 Make all cards same height */
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 📦 Ensure card content stays aligned */
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.view-all-btn {
+  font-size: 0.9rem;
+  color: #6f39b0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  float: right;
+}
+
+.view-all-btn:hover {
+  color: #4b248c;
+  text-decoration: none;
+}
+/* Mobile (≤ 576px) tweaks */
+@media (max-width: 576px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo, .search-bar, .header-actions {
+    width: 100%;
+    text-align: center;
+  }
+  .header-actions {
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 10px;
+  }
+
+  .carousel-item img {
+    height: 250px;
+  }
+
+  .top-pick-card-link, .offer-card-link {
+    flex: 0 0 200px;
+    width: 200px;
+  }
+
+  .top-pick-card, .offer-card {
+    height: auto;
+  }
+
+  .card-img-top {
+    height: 150px;
+  }
+
+  .btn-login, .btn-my-orders {
+    padding: 8px 20px;
+    font-size: 16px;
+  }
+
+  .wishlist-icon, .cart-icon {
+    font-size: 1.5rem;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+/* --- Mobile Optimizations for ShopZone --- */
+
+/* 1. Prevent long text from breaking layout */
+.card-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2. Product images adapt better to screen */
+.card-img-top {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 3. Scrollable sections handle narrow screens smoothly */
+@media (max-width: 480px) {
+  .top-picks-scroll,
+  .offer-scroll,
+  .category-scroll {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 4. Improve scroll snap behavior */
+.category-card,
+.top-pick-card-link,
+.offer-card-link {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 5. Prevent button overflow inside cards */
+.card-body .btn {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.live-results {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+}
+.live-results a:hover {
+  background-color: #f8f9fa;
+}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="card p-4 shadow rounded-4 border-0 bg-white">
+                <h2 class="mb-4 text-center fw-bold" style="color: #6f39b0;">Add New Product</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Product Name</label>
+                        <input type="text" class="form-control rounded-pill shadow-sm" id="name" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control rounded-4 shadow-sm" name="description" id="description" rows="2" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="price" class="form-label fw-semibold">Price (₹)</label>
+                        <input type="number" class="form-control rounded-pill shadow-sm" id="price" name="price" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-semibold">Product Image</label>
+                        <input type="file" class="form-control rounded-pill shadow-sm" id="image" name="image" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category</label>
+                        <select name="category_id" class="form-select rounded-pill shadow-sm" required>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="overview" class="form-label fw-semibold">Overview</label>
+                        <textarea class="form-control rounded-4 shadow-sm" id="overview" name="overview" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="specifications" class="form-label fw-semibold">Specifications</label>
+                        <textarea class="form-control rounded-4 shadow-sm" id="specifications" name="specifications" rows="2">{{ request.form.specifications or '' }}</textarea>
+                        <div class="form-text">
+                            Separate each specification with a <code>;</code> (semicolon).<br>
+                            Example: 64GB Storage; Dual SIM; 5000mAh Battery
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn w-100 py-2 rounded-pill fw-semibold text-white" style="background-color: #614474;">
+                        + Add Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

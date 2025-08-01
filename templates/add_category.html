@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="card p-4 shadow rounded-4 border-0" style="background: #ffffffee;">
+                <h2 class="mb-4 text-center fw-bold" style="color: #6f39b0;">Add New Category</h2>
+                <form method="POST" action="{{ url_for('add_category') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Category Name</label>
+                        <input type="text" class="form-control rounded-pill border-light shadow-sm" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-semibold">Category Image</label>
+                        <input type="file" class="form-control rounded-pill border-light shadow-sm" name="image">
+                    </div>
+                    <button type="submit" class="btn w-100 py-2 rounded-pill fw-semibold"
+                        style="background-color: #614474; color: white;">
+                        + Add Category
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f4fc;
+      padding: 30px;
+    }
+
+    .orders-container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 5px 5px 15px #e0e0e0, -5px -5px 15px #ffffff;
+      padding: 30px;
+    }
+
+    .order-summary {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .order-meta {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .order-item {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .order-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    .order-details {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .order-details h4 {
+      font-size: 16px;
+      margin: 0;
+      color: #a267ac;
+    }
+
+    .order-details p {
+      margin: 4px 0;
+      color: #444;
+    }
+
+    .order-total {
+      font-weight: bold;
+      color: #7d468b;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    h2 {
+      color: #7d468b;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .no-orders {
+      text-align: center;
+      color: #999;
+      font-size: 18px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      .orders-container {
+        padding: 20px;
+      }
+
+      .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .order-item img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .order-details {
+        margin-top: 10px;
+      }
+
+      .order-total {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orders-container">
+    <h2>🧾 My Orders</h2>
+
+    {% if orders %}
+      {% for entry in orders %}
+        <div class="order-summary">
+          <div class="order-meta">
+            Order ID: #{{ entry.order.id }} |
+            Date: {{ entry.order.timestamp.strftime('%Y-%m-%d') }}
+          </div>
+
+          {% for item in entry.products %}
+            <div class="order-item">
+              <img src="{{ url_for('static', filename=item.product.image) }}" alt="{{ item.product.name }}">
+              <div class="order-details">
+                <h4>{{ item.product.name }}</h4>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Price: ₹{{ item.product.price }}</p>
+              </div>
+            </div>
+          {% endfor %}
+
+          <div class="order-total">
+            Total Paid: ₹{{ entry.order.total_price }}
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-orders">No orders placed yet.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
