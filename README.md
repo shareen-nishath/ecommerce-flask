@@ -23,6 +23,17 @@ The application provides an online shopping experience with product browsing, us
 - Delete Products
 - Manage Product Categories
 
+## 📸 Application Screenshots
+
+### Homepage
+![ShopZone Homepage](screenshots/homepage.png)
+
+### Product Details
+![Product Details](screenshots/product-details.png)
+
+### Admin Panel
+![Admin Panel](screenshots/admin-panel.png)
+
 ## 💻 Technologies Used
 
 - **Frontend:** HTML, CSS, JavaScript
